@@ -4,7 +4,7 @@
 // Used only to sign the messages sent to your Google Sheet script (keep it the same as KEY in google-sheet-script.gs).
 const SHEET_KEY = "tclsupport";
 // Paste your Google Apps Script web app URL here (see README) to enable "Send to Google Sheet".
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbwdlfal9gouO_9Npnr2M8Gw8ZqR8drORa_Q5O1KUEdJ-0N6lbZO2_75thAVtZGL9A6twA/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyam76r7svJaySd0YLZPeOxCGORsqYcgM8evtsQJlrS4Xjg4dFbTI9jn7iKLg2JTlKb/exec";
 import { getStore } from "@netlify/blobs";
 
 const COLLECTIONS = ["ev", "plan", "pmeta", "vol", "notice", "lists", "noshows"]; // sign-in events, calendar, month meta, volunteer logs, PR notice board, checker lists, no-show list
