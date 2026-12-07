@@ -4,10 +4,10 @@
 // Used only to sign the messages sent to your Google Sheet script (keep it the same as KEY in google-sheet-script.gs).
 const SHEET_KEY = "tclsupport";
 // Paste your Google Apps Script web app URL here (see README) to enable "Send to Google Sheet".
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbyam76r7svJaySd0YLZPeOxCGORsqYcgM8evtsQJlrS4Xjg4dFbTI9jn7iKLg2JTlKb/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwdlfal9gouO_9Npnr2M8Gw8ZqR8drORa_Q5O1KUEdJ-0N6lbZO2_75thAVtZGL9A6twA/exec";
 import { getStore } from "@netlify/blobs";
 
-const COLLECTIONS = ["ev", "plan", "pmeta", "vol", "notice", "lists", "noshows"]; // sign-in events, calendar, month meta, volunteer logs, PR notice board, checker lists, no-show list
+const COLLECTIONS = ["ev", "plan", "pmeta", "vol", "notice", "lists", "noshows", "imgm", "imgd"]; // sign-in events, calendar, month meta, volunteer logs, PR notice board, checker lists, no-show list
 const validId = (s) => typeof s === "string" && /^[A-Za-z0-9_-]{1,60}$/.test(s);
 const json = (o, status = 200) =>
   new Response(JSON.stringify(o), {
@@ -31,11 +31,17 @@ export default async (req) => {
     if (path === "/login") return json({ ok: true });
 
     if (path === "/all" && req.method === "GET") {
-      const [plan, pmeta, vol, ev, notice, lists, noshows] = await Promise.all(["plan", "pmeta", "vol", "ev", "notice", "lists", "noshows"].map(list));
+      const [plan, pmeta, vol, ev, notice, lists, noshows, imgm] = await Promise.all(["plan", "pmeta", "vol", "ev", "notice", "lists", "noshows", "imgm"].map(list));
       return json({
-        plan, pmeta, vol, notice, lists, noshows,
+        plan, pmeta, vol, notice, lists, noshows, imgm,
         ev: ev.map((e) => ({ id: e.id, updated: e.updated || 0, date: e.date || "" })),
       });
+    }
+
+    if (path === "/get" && req.method === "GET") {
+      const c = url.searchParams.get("c"), id = url.searchParams.get("id");
+      if (!COLLECTIONS.includes(c) || !validId(id)) return json({ error: "bad request" }, 400);
+      return json((await store.get(c + "/" + id, { type: "json" })) || {});
     }
 
     if (path === "/ev" && req.method === "GET") {
@@ -55,7 +61,14 @@ export default async (req) => {
       });
       const t = await r.text();
       try { return json(JSON.parse(t)); }
-      catch { return json({ ok: false, error: "Google sent an unexpected reply – check the script is deployed with access set to Anyone" }); }
+      catch {
+        const title = (t.match(/<title>([^<]*)<\/title>/i) || [])[1] || t.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+        let hint = "";
+        if (/accounts\.google\.com|ServiceLogin/i.test(t)) hint = " – Google is asking for a sign-in. Set Execute as: Me and Who has access: Anyone, then Deploy > New deployment.";
+        else if (/start\/apps|authoriz/i.test(t)) hint = " – the script needs permission. In Apps Script press Run on doPost, allow access, then deploy a New version.";
+        else if (/doPost/i.test(t)) hint = " – the script has no doPost function. Re-paste the code and deploy a New version.";
+        return json({ ok: false, error: `Google sent an unexpected reply (HTTP ${r.status}): ${title}${hint}` });
+      }
     }
 
     if (req.method === "POST" && (path === "/put" || path === "/del")) {

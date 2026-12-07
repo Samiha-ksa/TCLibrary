@@ -123,13 +123,27 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
 .bk-bub{width:min(250px,58vw);background:var(--card);color:var(--ink);border:2px solid #ffb3c6;border-radius:18px;padding:10px 12px;box-shadow:0 8px 26px rgba(0,0,0,.22);font-size:.86rem;line-height:1.42;position:relative}
 .bk-bub:after{content:"";position:absolute;right:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right:0;border-left-color:#ffb3c6}
 .bk-bub.hide{display:none}.bk-bub .btn{margin:8px 6px 0 0;padding:7px 12px;font-size:.78rem}
-.bk-btn{flex:none;width:78px;height:78px;background:none;border:0;padding:0;cursor:pointer;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}.bk-btn .mas{width:100%;height:100%}
+.bk-btn{flex:none;width:56px;height:56px;background:none;border:0;padding:0;cursor:pointer;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}.bk-btn .mas{width:100%;height:100%}
 #bookie.hop .bk-btn{animation:hop .8s}#bookie.dance .bk-btn{animation:dance 4s}
 @keyframes hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-22px) rotate(-8deg)}60%{transform:translateY(0) rotate(8deg)}}
 @keyframes dance{0%,100%{transform:rotate(0)}8%{transform:translateY(-26px) rotate(-14deg)}16%{transform:rotate(14deg) scale(1.1)}24%{transform:translateY(-26px) rotate(-14deg)}32%{transform:rotate(14deg) scale(1.1)}40%{transform:translateY(-30px) rotate(360deg)}60%{transform:rotate(-12deg) scale(1.15)}72%{transform:rotate(12deg) scale(1.15)}84%{transform:translateY(-20px) rotate(-8deg)}}
-@media(max-width:700px){.bk-btn{width:60px;height:60px}.bk-bub{width:min(230px,64vw)}}
+@media(max-width:700px){.bk-btn{width:46px;height:46px}.bk-bub{width:min(230px,64vw)}}
 @media(prefers-reduced-motion:reduce){.bob,.eyes,#bookie.hop .bk-btn,#bookie.dance .bk-btn{animation:none}#bookie{transition:none}}
 .pulse{animation:pls 1.7s ease}@keyframes pls{0%,70%{box-shadow:0 0 0 5px #ff9eb5}100%{box-shadow:0 0 0 0 transparent}}
+.bk-col{display:flex;flex-direction:column;align-items:center;gap:3px}.bk-hint{background:#1b2a24;color:#fff;border:0;border-radius:99px;padding:3px 9px;font-size:.66rem;cursor:pointer;white-space:nowrap}
+.card[data-step]>h2{cursor:pointer;display:flex;align-items:center;gap:8px}.card[data-step]>h2:after{content:"▾";margin-left:auto;color:var(--mute);font-size:.9rem}
+.card[data-step="9"]>h2{cursor:default}.card[data-step="9"]>h2:after{content:""}
+.card.cl>*:not(h2){display:none!important}.card.cl>h2:after{content:"▸ tap to open";font-size:.78rem;font-weight:400}.card.cl{padding-top:12px;padding-bottom:12px}.card.cl>h2{margin:0}
+.card.dn>h2:before{content:"✅"}.sh{font-size:1rem;margin:14px 0 6px}
+#evBanner{background:#1b2a24;color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:16px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+#evBanner .k{font-size:.8rem;letter-spacing:.18em;color:#ffd166;font-weight:800}#evBanner .t{font-size:clamp(1.6rem,6vw,2.6rem);font-weight:900;line-height:1.15;margin:6px 0;word-break:break-word}#evBanner .d{font-size:1.05rem;color:#cfe3d9}#evBanner .btn{background:#fff;color:#1b2a24;border:0;margin-top:10px}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.th{position:relative}.th img{width:84px;height:84px;object-fit:cover;border-radius:10px;cursor:pointer;border:1px solid var(--line);display:block}
+.th .x{position:absolute;top:-7px;right:-7px;background:#c0392b;color:#fff;border-radius:50%;width:24px;height:24px;line-height:22px;text-align:center;font-size:.8rem;padding:0}
+.stk{margin-left:8px;background:#ffd166;color:#3a2a00;font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:99px;animation:popin .7s}
+@keyframes popin{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.3) rotate(8deg)}100%{transform:scale(1)}}
+#ann{position:fixed;inset:0;background:rgba(10,20,15,.65);z-index:85;align-items:center;justify-content:center;padding:20px}
+.annc{background:var(--card);color:var(--ink);border-radius:24px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);animation:popin .6s}
+.annc .star{font-size:64px;line-height:1}.annc h2{margin:8px 0}.annc p{line-height:1.5}
 
 </style>
 </head>
@@ -147,14 +161,18 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
 <div class="row2"><div><label for="e_fm">Fee: members</label><input id="e_fm"></div><div><label for="e_fn">Fee: non-members</label><input id="e_fn"></div></div>
 <div class="row2"><div><label for="e_co">Coordinator name / number</label><input id="e_co" required></div><div><label for="e_fl">Promo flyer needed?</label><select id="e_fl"><option>YES</option><option>NO</option></select></div></div>
 <button class="btn big" type="submit">Post to notice board</button></form></div></div>
-<div id="t_nb" class="tab"><div class="card"><h2>📌 Notice board</h2><p class="sub">Tap an event to see it in full. When it’s your turn to run it, press <b>Start sign-in</b> and I’ll take you to the sign-in page.</p><div id="evList"></div></div></div>
+<div id="t_nb" class="tab"><div class="card"><h2>📌 Notice board</h2><p class="sub">Tap an event to see it in full. When it’s your turn to run it, press <b>Start sign-in</b> and I’ll take you to the sign-in page.</p><div id="evList"></div></div>
+<div class="card" id="imgCard"><h2>🖼️ Pictures for events with no flyer</h2><p class="sub">If you chose “no flyer needed”, add your own pictures here for PR to use. When the event is finished, an admin can delete them.</p>
+<label for="imgEv" style="margin-top:0">Event</label><select id="imgEv"></select><label for="imgFile">Pictures</label><input id="imgFile" type="file" accept="image/*" multiple>
+<div class="btns"><button class="btn" id="imgUp" type="button">⬆️ Upload pictures</button></div><div id="imgList" style="margin-top:14px"></div></div></div>
 <div id="t_sign" class="tab">
+<div id="evBanner" style="display:none"></div>
 <section class="card" id="evCard">
- <h2>1. Event</h2><p class="sub">Create an event, then add the sign-up list. Everything is saved on this device.</p>
+ <h2>1. Event</h2><p class="sub">Start a new sign-in sheet, or open one you already saved. Everything is saved on this device.</p><h3 class="sh">➕ Start a new event</h3>
  <label for="evFrom">Start from an event on the notice board (optional)</label><select id="evFrom"></select>
  <div class="row2"><div><label for="evTitle">Activity name</label><input id="evTitle" placeholder="e.g. Family Craft Morning" autocomplete="off"></div><div><label for="evDate">Date</label><input type="date" id="evDate"></div></div>
  <button class="btn big" id="evAdd" style="margin-top:12px">➕ Create event</button>
- <div id="evPick" style="margin-top:16px"></div>
+ <h3 class="sh" style="margin-top:22px">📂 Open a saved event</h3><div id="evPick"></div>
 </section>
 <section id="work" style="display:none">
  <div class="card" id="arcBanner" style="display:none;border-top-color:#9a5a22"><b>📦 Archived event</b> <span id="arcInfo"></span><br><small>This log is closed and read-only.</small><br><button class="btn ghost sm" id="arcBack" style="margin-top:10px">← Back</button></div>
@@ -165,7 +183,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
   <textarea id="paste" style="min-height:90px" placeholder="Paste the form responses here…"></textarea>
   <div class="btns"><button class="btn sm" id="parse">Read pasted data</button><label class="btn ghost sm" style="display:inline-block;margin:0;cursor:pointer">📂 Upload .xlsx / .csv<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label></div>
   <div id="colBox" style="display:none"><label for="colSel">Which column has the names?</label><select id="colSel"></select>
-   <label for="mCol">Member / non-member column (optional)</label><select id="mCol"></select><label for="dCol">Amount-due column (optional)</label><select id="dCol"></select><label for="phCol">Phone number column (optional)</label><select id="phCol"></select><label for="momCol">Mom / parent name column (optional)</label><select id="momCol"></select>
+   <label for="mCol">Member / non-member column (optional)</label><select id="mCol"></select><label for="phCol">Phone number column (optional)</label><select id="phCol"></select><label for="momCol">Mom / parent name column (optional)</label><select id="momCol"></select>
    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="hasHdr" style="width:auto"> First row is headings</label>
    <button class="btn big" id="imp" style="margin-top:10px">➕ Add names to list</button></div>
   <div class="note">All other form columns are kept and shown under each name, and go into the Excel file. New form responses later? Paste the whole sheet again – names already on the list are skipped.</div>
@@ -174,7 +192,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
 <div class="fl" style="margin-top:10px"><input id="amName" placeholder="Name" aria-label="Name to add"><input id="amMom" placeholder="Mom / parent (optional)" aria-label="Mom or parent"><input id="amPhone" placeholder="Phone (optional)" inputmode="tel" aria-label="Phone"><button class="btn sm" id="amAdd" type="button">➕ Add name</button></div>
 <div class="btns"><button class="btn" id="sendChk">🔎 Send list to checker</button></div></div>
  <div class="card" style="border-top-color:#25d366">
-  <h2>4. WhatsApp sign-up list</h2><p class="sub">Fill in the blanks, build the post, then edit it if needed.</p>
+  <h2>4. WhatsApp sign-up list <span class="stk" id="chkStar" style="display:none">⭐ Checked!</span></h2><p class="sub">Fill in the blanks, build the post, then edit it if needed.</p>
   <div class="row2"><div><label for="bring">Remember to bring</label><input id="bring" placeholder="e.g. a water bottle"></div><div><label for="dead">Cancel by</label><input id="dead" placeholder="Friday 2pm"></div></div>
   <label for="postTxt">Post</label><textarea id="postTxt"></textarea>
   <div class="btns"><button class="btn sm" id="bPost">Build post</button><button class="btn sm" id="cPost" style="background:#14532d">📋 Copy</button><button class="btn sm" id="wPost" style="background:#25d366">💬 Open WhatsApp</button></div>
@@ -197,19 +215,19 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
   <div class="rline" id="rForm"><input id="rLab" placeholder="What for?" aria-label="Reimbursement description"><input id="rAmt" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Amount" aria-label="Reimbursement amount"><button class="btn sm" id="rAdd">Add</button></div>
   <div class="tw"><table class="split" id="calc"></table></div>
   <div class="note" id="note"></div>
-  <div class="btns"><button class="btn sm" id="pdf">📄 Save as PDF</button></div><span hidden><button id="xl"></button><button id="tsv"></button><button id="delEv"></button></span>
+  <div class="btns"><button class="btn sm" id="pdf">📄 Save as PDF</button><button class="btn" id="moneyBtn">✓ I’ve checked the money</button></div><span hidden><button id="xl"></button><button id="tsv"></button><button id="delEv"></button></span>
  </div>
 </section>
-<section class="card" id="repCard" style="display:none;border-top-color:#5b4bb0"><h2>8. Activity report</h2><p class="sub">Mirrors your post-activity form – most answers fill in automatically. Save the sign-in sheet PDF below and upload that file to the form.</p>
+<section class="card" id="repCard" style="display:none;border-top-color:#5b4bb0"><h2>8. Activity report</h2><p class="sub">Mirrors your post-activity form – most answers fill in automatically.</p>
  <div class="row2" style="grid-template-columns:1fr 1fr"><div><label for="repName">Your name</label><input id="repName" autocomplete="name"></div><div><label for="repAtt">Total attendees</label><input id="repAtt" type="number" min="0" inputmode="numeric"></div></div>
  <div class="row2" style="grid-template-columns:1fr 1fr"><div><label for="repT">Money collected</label><input id="repT" readonly></div><div><label for="repCash">Cash counted (optional check)</label><input id="repCash" type="number" min="0" step="0.5" inputmode="decimal"></div></div>
  <div class="note" id="cashNote" style="display:none"></div>
  <label for="repIssues">Issues or concerns about your session</label><textarea id="repIssues" style="min-height:80px"></textarea>
- <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="rp_sheet" style="width:auto"> Sign-in sheet (PDF) uploaded to the form</label>
- <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="rp_fwd" style="width:auto"> Unpaid no-shows forwarded to Huda</label>
  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="rp_env" style="width:auto"> Envelope put in the activities folder</label>
+ <div id="envWhenBox" style="display:none"><label for="repEnvWhen">When will the envelope be submitted?</label><input id="repEnvWhen" placeholder="e.g. Monday morning"></div>
  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="rp_photos" style="width:auto"> Photos sent to the age group WhatsApp (faces blurred)</label>
- <div class="btns"><button class="btn sm" id="repPdf">📄 Save sign-in sheet PDF</button><button class="btn sm" id="repXl" style="background:#1d6f42">📊 Excel with report</button><button class="btn ghost sm" id="repTsv">📋 Copy report row</button></div>
+ <div class="btns"><button class="btn sm" id="repPdf">📄 Save sign-in sheet PDF</button></div>
+ <div class="btns"><button class="btn" id="repDone">✓ Report finished</button></div>
 </section>
 <section class="card" id="shCard" style="display:none;border-top-color:#1d6f42"><h2>9. Send to Google Sheet</h2><p class="sub">Last step! This adds everything from this activity – report, attendance, money and no-shows – as new rows on your Google Sheet. Sending again replaces this event’s rows, so nothing is doubled. When you’re done, close the log below to send it to the archive.</p><div class="note" id="shStat" style="display:block"></div><div class="btns"><button class="btn big" id="shSend">📤 Send this event to the Google Sheet</button></div>
 <div class="btns"><button class="btn big" id="close" style="background:#14532d">📦 Save &amp; close log (send to archive)</button></div></section>
@@ -247,7 +265,8 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
 <label for="xMonth" style="margin-top:0">Month</label><input type="month" id="xMonth" style="max-width:240px">
 <div class="btns"><button class="btn" id="xSheet" style="background:#1d6f42">📤 Send to Google Sheet</button><button class="btn ghost" id="xBuild">📥 Download Excel</button></div><div class="note" id="xNote">Sheets: Calendar · Volunteer logs · Volunteer totals · Activity reports · Attendance · Financials</div></div></div>
 </main>
-<canvas id="cf"></canvas><div id="bookie"><div class="bk-bub" id="bkBub"></div><button class="bk-btn" id="bkBtn" aria-label="Bookie – tap to show or hide tips"><svg class="mas" viewBox="0 0 120 120" role="img" aria-label="Bookie, a smiling book"><g class="bob"><ellipse cx="60" cy="113" rx="34" ry="5" fill="#000" opacity=".12"/><rect x="24" y="16" width="80" height="92" rx="12" fill="#f6ead2"/><rect x="16" y="10" width="80" height="92" rx="12" fill="#e9644a"/><rect x="16" y="10" width="14" height="92" rx="8" fill="#c94a33"/><path d="M74 10v26l8-6 8 6V10z" fill="#ffd166"/><g class="eyes"><ellipse cx="46" cy="54" rx="6" ry="7.5" fill="#3a2a2a"/><ellipse cx="74" cy="54" rx="6" ry="7.5" fill="#3a2a2a"/><circle cx="48" cy="51" r="2.4" fill="#fff"/><circle cx="76" cy="51" r="2.4" fill="#fff"/></g><ellipse cx="37" cy="68" rx="7" ry="4.5" fill="#ff9eb5" opacity=".9"/><ellipse cx="83" cy="68" rx="7" ry="4.5" fill="#ff9eb5" opacity=".9"/><path d="M52 68q8 9 16 0" fill="none" stroke="#3a2a2a" stroke-width="3" stroke-linecap="round"/><path d="M99 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd166"/></g></svg></button></div>
+<canvas id="cf"></canvas><div id="bookie"><div class="bk-bub hide" id="bkBub"></div><div class="bk-col"><button class="bk-btn" id="bkBtn" aria-label="Bookie – click for help"><svg class="mas" viewBox="0 0 120 120" role="img" aria-label="Bookie, a smiling book"><g class="bob"><ellipse cx="60" cy="113" rx="34" ry="5" fill="#000" opacity=".12"/><rect x="24" y="16" width="80" height="92" rx="12" fill="#f6ead2"/><rect x="16" y="10" width="80" height="92" rx="12" fill="#e9644a"/><rect x="16" y="10" width="14" height="92" rx="8" fill="#c94a33"/><path d="M74 10v26l8-6 8 6V10z" fill="#ffd166"/><g class="eyes"><ellipse cx="46" cy="54" rx="6" ry="7.5" fill="#3a2a2a"/><ellipse cx="74" cy="54" rx="6" ry="7.5" fill="#3a2a2a"/><circle cx="48" cy="51" r="2.4" fill="#fff"/><circle cx="76" cy="51" r="2.4" fill="#fff"/></g><ellipse cx="37" cy="68" rx="7" ry="4.5" fill="#ff9eb5" opacity=".9"/><ellipse cx="83" cy="68" rx="7" ry="4.5" fill="#ff9eb5" opacity=".9"/><path d="M52 68q8 9 16 0" fill="none" stroke="#3a2a2a" stroke-width="3" stroke-linecap="round"/><path d="M99 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd166"/></g></svg></button><button class="bk-hint" id="bkHint" type="button">Click for help</button></div></div>
+<div id="ann" style="display:none"><div class="annc"><div class="star">⭐</div><h2 id="annT"></h2><p id="annS"></p><button class="btn big" id="annOk" type="button">Yay, thank you!</button></div></div>
 <div id="modal"><div id="mbody"></div></div>
 <div id="dlg" role="dialog" aria-modal="true"><div class="box"><p id="dlgMsg"></p><div class="acts"><button class="btn ghost" id="dlgNo">Cancel</button><button class="btn" id="dlgOk">Confirm</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -282,36 +301,65 @@ window.XLSX=(function(){
     ...S.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(s.ws)])])}};
 })();
 
+// Minimal built-in PDF writer (JPEG page images) – no external download needed.
+window.jspdf={jsPDF:function(){
+ const W=595.28,H=841.89,pages=[[]];
+ this.addPage=()=>{pages.push([])};
+ this.addImage=(url,fmt,x,y,w,h)=>{pages[pages.length-1].push({u:url,x,y,w,h})};
+ const jpgInfo=b=>{let i=2;while(i<b.length-9){if(b[i]!==255){i++;continue}const m=b[i+1];if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC)return[b[i+7]<<8|b[i+8],b[i+5]<<8|b[i+6],b[i+9]];i+=2+(b[i+2]<<8|b[i+3])}return[1,1,3]};
+ this.output=()=>{const enc=new TextEncoder(),objs={},kids=[];let n=2;
+  pages.forEach(p=>{const ims=p.map(im=>{const bin=Uint8Array.from(atob(im.u.split(",")[1]),c=>c.charCodeAt(0)),[pw,ph,comp]=jpgInfo(bin),id=++n;
+    objs[id]=[`<< /Type /XObject /Subtype /Image /Width ${pw} /Height ${ph} /ColorSpace /${comp===1?"DeviceGray":"DeviceRGB"} /BitsPerComponent 8 /Filter /DCTDecode /Length ${bin.length} >>\nstream\n`,bin,"\nendstream"];return{...im,id}});
+   const cid=++n,pid=++n,content=ims.map((im,k)=>`q ${im.w.toFixed(2)} 0 0 ${im.h.toFixed(2)} ${im.x.toFixed(2)} ${(H-im.y-im.h).toFixed(2)} cm /Im${k} Do Q`).join("\n");
+   objs[cid]=[`<< /Length ${content.length} >>\nstream\n${content}\nendstream`];kids.push(pid);
+   objs[pid]=[`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Contents ${cid} 0 R /Resources << /XObject << ${ims.map((im,k)=>`/Im${k} ${im.id} 0 R`).join(" ")} >> >> >>`]});
+  objs[1]=["<< /Type /Catalog /Pages 2 0 R >>"];objs[2]=[`<< /Type /Pages /Count ${kids.length} /Kids [${kids.map(k=>k+" 0 R").join(" ")}] >>`];
+  const parts=[],offs=[];let pos=0;const add=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);pos+=b.length};
+  add("%PDF-1.4\n");add(new Uint8Array([37,226,227,207,211,10]));
+  for(let id=1;id<=n;id++){offs[id]=pos;add(id+" 0 obj\n");objs[id].forEach(add);add("\nendobj\n")}
+  const xr=pos;add(`xref\n0 ${n+1}\n0000000000 65535 f \n`+offs.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size ${n+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  const out=new Uint8Array(pos);let p=0;parts.forEach(b=>{out.set(b,p);p+=b.length});return out.buffer}
+}};
+
 
 // ===== shared sync layer =====
 const API="/api",SNAP={};let ME=localStorage.getItem("clMe")||"",CM=null;
-const C=(()=>{try{return Object.assign({plan:[],pmeta:[],vol:[],notice:[],lists:[],noshows:[]},JSON.parse(localStorage.getItem("clC")||"{}"))}catch(e){return{plan:[],pmeta:[],vol:[]}}})();
+const C=(()=>{try{return Object.assign({plan:[],pmeta:[],vol:[],notice:[],lists:[],noshows:[],imgm:[]},JSON.parse(localStorage.getItem("clC")||"{}"))}catch(e){return{plan:[],pmeta:[],vol:[]}}})();
 let Q=[];try{Q=JSON.parse(localStorage.getItem("clQ")||"[]")}catch(e){}
 const saveC=()=>{try{localStorage.setItem("clC",JSON.stringify(C));localStorage.setItem("clQ",JSON.stringify(Q))}catch(e){}};
-async function api(path,body){const r=await fetch(API+path,{method:body?"POST":"GET",headers:{"content-type":"application/json"},body:body?JSON.stringify(body):undefined});
-if(!r.ok)throw new Error("http "+r.status);return r.json()}
-function setSync(ok,msg){$("sync").innerHTML=(ok?"☁️ Synced "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"⚠️ "+(msg||"Offline – changes upload when you’re back online"))+' <button class="btn ghost sm" id="syncNow">Sync now</button>'}
-let qBusy=false;
-async function flushQ(){if(qBusy||!Q.length)return;qBusy=true;try{while(Q.length){await api(Q[0].p,Q[0].b);Q.shift();saveC()}}finally{qBusy=false}}
+async function api(path,body){const ac=typeof AbortController!=="undefined"?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),20000):0;
+ try{const r=await fetch(API+path,{method:body?"POST":"GET",headers:{"content-type":"application/json"},body:body?JSON.stringify(body):undefined,signal:ac?ac.signal:undefined});
+ if(!r.ok)throw new Error("http "+r.status);return await r.json()}finally{clearTimeout(tm)}}
+const pending=()=>S.events.filter(e=>e.dirty).length+Q.length+((S.del||[]).length);
+function setSync(ok,msg){const n=pending(),s=n+" change"+(n===1?"":"s");$("sync").innerHTML=(ok?(n?"☁️ Syncing "+s+"…":"☁️ Synced "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})):"⚠️ "+(msg||("Offline – "+(n?s+" saved on this device, will upload automatically":"keep working, everything saves on this device"))))+' <button class="btn ghost sm" id="syncNow">Sync now</button>'}
+function mergeEv(l,r){const gone={...(r.gone||{}),...(l.gone||{})},by=new Map();(r.people||[]).forEach(p=>by.set(p.id,p));
+ l.people.forEach(p=>{const q=by.get(p.id);by.set(p.id,!q||(p.mt||0)>=(q.mt||0)?p:q)});
+ const order=l.people.map(p=>p.id),people=[...by.values()].filter(p=>!(gone[p.id]&&gone[p.id]>=(p.mt||0))).sort((a,c)=>{const x=order.indexOf(a.id),y=order.indexOf(c.id);return(x<0?1e9:x)-(y<0?1e9:y)});
+ if((r.updated||0)>(l.updated||0))Object.assign(l,r,{dirty:l.dirty,synced:l.synced,base:l.base});l.people=people;l.gone=gone;l.updated=Date.now();l.dirty=true}
+let qP=null;
+function flushQ(){if(qP)return qP;if(!Q.length)return Promise.resolve();qP=(async()=>{try{while(Q.length){await api(Q[0].p,Q[0].b);Q.shift();saveC()}}finally{qP=null}})();return qP}
 function apiQ(p,b){Q.push({p,b});saveC();flushQ().then(()=>setSync(true)).catch(e=>{if(e.message!=="auth")setSync(false)})}
-let fBusy=false,ft;
+let fP=null,ft;
 const flushSoon=()=>{clearTimeout(ft);ft=setTimeout(()=>{flush().catch(e=>{if(e.message!=="auth")setSync(false)})},1200)};
-async function flush(){if(fBusy)return;fBusy=true;try{
+function flush(){return fP||(fP=flushRun().finally(()=>{fP=null}))}
+async function flushRun(){try{
  while(S.del&&S.del.length){await api("/del",{c:"ev",id:S.del[0]});S.del.shift();persistLocal()}
- for(const e of S.events.filter(x=>x.dirty)){const u=e.updated;await api("/put",{c:"ev",o:{...e,dirty:undefined,synced:undefined}});if(e.updated===u){e.dirty=false;e.synced=true}}
- persistLocal();setSync(true)}finally{fBusy=false}}
+ for(const e of S.events.filter(x=>x.dirty)){const[r]=await api("/ev?ids="+e.id);if(r&&r.updated>(e.base||0)){mergeEv(e,r);SNAP[e.id]=sj(e);initP(e);persistLocal()}
+  const u=e.updated;await api("/put",{c:"ev",o:{...e,dirty:undefined,synced:undefined,base:undefined}});if(e.updated===u){e.dirty=false;e.synced=true;e.base=u}}
+ persistLocal();setSync(true)}finally{}}
 let lastSig="";
-async function pull(){try{await flushQ();await flush();
- const j=await api("/all");C.plan=j.plan;C.pmeta=j.pmeta;C.vol=j.vol;C.notice=j.notice||[];C.lists=j.lists||[];C.noshows=j.noshows||[];saveC();
+const retry=f=>f().catch(()=>f());
+async function pull(){try{await retry(flushQ);await retry(flush);
+ const j=await api("/all");C.plan=j.plan;C.pmeta=j.pmeta;C.vol=j.vol;C.notice=j.notice||[];C.lists=j.lists||[];C.noshows=j.noshows||[];C.imgm=j.imgm||[];Q.forEach(q=>{if(q.p==="/put"){const a=C[q.b.c];if(a){const i=a.findIndex(x=>x.id===q.b.o.id);i<0?a.push(q.b.o):a[i]=q.b.o}}else if(q.p==="/del"&&C[q.b.c])C[q.b.c]=C[q.b.c].filter(x=>x.id!==q.b.id)});saveC();
  const rem=new Map(j.ev.map(x=>[x.id,x])),del=new Set(S.del||[]);let ch=false;
- const want=j.ev.filter(x=>!del.has(x.id)).filter(x=>{const l=S.events.find(e=>e.id===x.id);return !l||x.updated>(l.updated||0)}).map(x=>x.id);
- for(let i=0;i<want.length;i+=20){const arr=await api("/ev?ids="+want.slice(i,i+20).join(","));arr.forEach(r=>{r.synced=true;r.dirty=false;SNAP[r.id]=sj(r);const k=S.events.findIndex(e=>e.id===r.id);k<0?S.events.unshift(r):S.events[k]=r;ch=true})}
- S.events=S.events.filter(l=>{if(rem.has(l.id))return true;if(l.synced){delete SNAP[l.id];ch=true;return false}l.dirty=true;return true});
- persistLocal();setSync(true);if(ch)render();
- const sg=JSON.stringify([C.plan,C.pmeta,C.vol,C.notice,C.lists,C.noshows]);if(sg!==lastSig){lastSig=sg;renderCV()}
+ const want=j.ev.filter(x=>!del.has(x.id)).filter(x=>{const l=S.events.find(e=>e.id===x.id);return !l||x.updated>(l.base||0)}).map(x=>x.id);
+ for(let i=0;i<want.length;i+=20){const arr=await api("/ev?ids="+want.slice(i,i+20).join(","));arr.forEach(r=>{const k=S.events.findIndex(e=>e.id===r.id);if(k>=0&&S.events[k].dirty){const l=S.events[k];mergeEv(l,r);l.base=r.updated;SNAP[l.id]=sj(l);initP(l)}else{r.synced=true;r.dirty=false;r.base=r.updated;SNAP[r.id]=sj(r);initP(r);k<0?S.events.unshift(r):S.events[k]=r}ch=true})}
+ S.events=S.events.filter(l=>{if(rem.has(l.id))return true;if(l.synced&&!l.dirty){delete SNAP[l.id];delete PSNAP[l.id];ch=true;return false}l.dirty=true;return true});
+ persistLocal();setSync(true);if(ch){render();renderChecker()}
+ const sg=JSON.stringify([C.plan,C.pmeta,C.vol,C.notice,C.lists,C.noshows,C.imgm]);if(sg!==lastSig){lastSig=sg;renderCV()}
  if(S.events.some(e=>e.dirty))flushSoon()}catch(e){if(e.message!=="auth")setSync(false)}}
 let started=false;
-function start(){if(started)return;started=true;pull();setInterval(()=>{if(!document.hidden)pull()},30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}
+function start(){if(started)return;started=true;pull();if(window.addEventListener){window.addEventListener("online",()=>{toast("📶 Back online – uploading your changes…");pull()});window.addEventListener("offline",()=>{setSync(false);toast("📴 You’re offline – everything is saved on this device and will upload when you’re back online.")})}setInterval(()=>{if(!document.hidden)pull()},30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}
 document.addEventListener("click",e=>{if(e.target.id==="syncNow"){setSync(true,"Syncing…");pull()}});
 
 const KEY="clSignIn_v1",CUR="SAR",$=i=>document.getElementById(i);
@@ -319,9 +367,14 @@ let S={events:[],cur:null},PEND=null;
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&Array.isArray(p.events))S=p}}catch(e){}
 S.events.forEach(e=>{if(!e.people){e.people=(e.rows||[]).map(r=>({id:r.id,name:r.name,status:"in",type:r.type,paid:r.paid,t:r.t}));delete e.rows}e.bring=e.bring||"";e.deadline=e.deadline||"Friday 2pm"});
 const persistLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("⚠️ Couldn’t save on this device")}};
-const sj=e=>JSON.stringify({...e,updated:0,synced:0,dirty:0});
-const save=()=>{S.events.forEach(e=>{const j=sj(e);if(SNAP[e.id]!==j){SNAP[e.id]=j;e.updated=Date.now();e.dirty=true}});
- Object.keys(SNAP).forEach(id=>{if(!S.events.some(e=>e.id===id)){delete SNAP[id];(S.del=S.del||[]).push(id)}});persistLocal();flushSoon()};
+const sj=e=>JSON.stringify({...e,updated:0,synced:0,dirty:0,base:0});
+const PSNAP={},pj=p=>JSON.stringify({...p,mt:0}),initP=e=>{PSNAP[e.id]={};e.people.forEach(p=>PSNAP[e.id][p.id]=pj(p))};
+const save=()=>{const now=Date.now();
+ S.events.forEach(e=>{const ps=PSNAP[e.id]||(PSNAP[e.id]={});
+  e.people.forEach(p=>{const j=pj(p);if(ps[p.id]!==j){ps[p.id]=j;p.mt=now}});
+  Object.keys(ps).forEach(id=>{if(!e.people.some(p=>p.id===id)){delete ps[id];(e.gone=e.gone||{})[id]=now}});
+  const j=sj(e);if(SNAP[e.id]!==j){SNAP[e.id]=j;e.updated=now;e.dirty=true}});
+ Object.keys(SNAP).forEach(id=>{if(!S.events.some(e=>e.id===id)){delete SNAP[id];delete PSNAP[id];(S.del=S.del||[]).push(id)}});persistLocal();flushSoon();setSync(navigator.onLine!==false)};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const r2=n=>Math.round((+n||0)*100)/100,fm=n=>r2(n).toFixed(2);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -336,7 +389,7 @@ const dueOf=(e,p)=>p.due!=null?p.due:r2(p.type==="Member"?e.priceM:e.priceN);
 const inRows=e=>e.people.filter(p=>p.status==="in");
 const csv=l=>{const o=[];let c="",q=false;for(let i=0;i<l.length;i++){const h=l[i];if(q){if(h=='"'){if(l[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==","){o.push(c);c=""}else c+=h}o.push(c);return o};
 function totals(e){const T=r2(e.people.reduce((a,p)=>a+(p.status==="in"||(p.status==="no"&&p.nsPaid)?p.paid:0),0)),R=r2(e.reimb.reduce((a,r)=>a+r.amt,0)),net=r2(T-R),p=Math.max(net,0),small=p<=30;
- let co,lb,dr=0;if(small){co=r2(p/2);lb=r2(p-co)}else{co=r2(p*.3);lb=r2(p*.2);dr=r2(p-co-lb)}return{T,R,net,co,lb,dr,small}}
+ let co,lb,dr=0;if(small){co=r2(p/2)}else{co=r2(p*.3)}const calc=r2(p-co);lb=(e.envActual!==undefined&&e.envActual!==null&&e.envActual!=="")?r2(+e.envActual):calc;return{T,R,net,co,lb,dr,small,calc}}
 
 function render(){
  const op=opn();if(!VIEW&&!op.some(e=>e.id===S.cur))S.cur=null;
@@ -355,12 +408,12 @@ function render(){
  $("kTot").textContent=fm(t.T);$("kN").textContent=nIn;$("kMem").textContent=mem+" / "+(nIn-mem);
  {const r=e.rep||{},ae=document.activeElement,sv=(id,v)=>{if(ae!==$(id))$(id).value=v};$("repCard").style.display="block";
   sv("repName",r.name||S.coord||ME||"");sv("repAtt",r.att!==undefined&&r.att!==""?r.att:nIn);sv("repCash",r.cash||"");sv("repIssues",r.issues||"");$("repT").value=fm(t.T)+" "+CUR;
-  ["sheet","fwd","env","photos"].forEach(k=>$("rp_"+k).checked=!!r[k]);["repName","repAtt","repCash","repIssues","rp_sheet","rp_fwd","rp_env","rp_photos"].forEach(id=>$(id).disabled=A);
+  ["env","photos"].forEach(k=>$("rp_"+k).checked=!!r[k]);$("envWhenBox").style.display=r.env?"none":"block";sv("repEnvWhen",r.envWhen||"");["repName","repAtt","repCash","repIssues","repEnvWhen","rp_env","rp_photos"].forEach(id=>$(id).disabled=A);
   const cn=$("cashNote"),d=r2((+r.cash||0)-t.T);cn.style.display=r.cash!==undefined&&r.cash!==""&&d?"block":"none";cn.textContent="Counted cash differs from the recorded total by "+fm(d)+" "+CUR+" – double-check before submitting."}
  $("reimb").innerHTML=e.reimb.map(r=>`<div class="rline"><span>${esc(r.label||"Reimbursement")}</span><span style="text-align:right">− ${fm(r.amt)}</span>${A?"<span></span>":`<button class="btn ghost sm" data-rd="${r.id}" aria-label="Remove">✕</button>`}</div>`).join("");
  const row=(a,b)=>`<tr><td>${a}</td><td class="n">${fm(b)} ${CUR}</td></tr>`;
- $("calc").innerHTML=row("Total collected",t.T)+row("Less reimbursements",-t.R).replace("> -","> − ")+`<tr><td><b>Profit to split</b></td><td class="n ${t.net<0?"neg":""}"><b>${fm(t.net)} ${CUR}</b></td></tr>`+(t.small?row("50% · Coordinator",t.co)+row("50% · Library",t.lb):row("30% · Coordinators",t.co)+row("20% · Library",t.lb)+row("50% · The Daar",t.dr))+`<tr class="tot"><td>Check (adds up to profit)</td><td class="n">${fm(t.co+t.lb+t.dr)} ${CUR}</td></tr>`;
- $("note").style.display=t.net<0||t.small?"block":"none";$("note").textContent=t.net<0?"Reimbursements are more than the amount collected, so there is nothing to split.":"Profit is 30 SAR or less, so it is split 50/50 between the library and the coordinator.";
+ $("calc").innerHTML=row("Total collected",t.T)+row("Less reimbursements",-t.R).replace("> -","> − ")+`<tr><td><b>Profit to split</b></td><td class="n ${t.net<0?"neg":""}"><b>${fm(t.net)} ${CUR}</b></td></tr>`+row("Coordinator fee ("+(t.small?"under 30 SR – 50%":"30%")+")",-t.co).replace("> -","> − ")+`<tr class="tot"><td>Remainder for the envelope${t.lb!==t.calc?'<br><small>calculated '+fm(t.calc)+' · adjusted '+(t.lb>t.calc?"+":"−")+fm(Math.abs(r2(t.lb-t.calc)))+'</small>':""}</td><td class="n"><input id="envAdj" type="number" step="0.01" inputmode="decimal" value="${t.lb}" ${A?"disabled":""} style="width:110px;text-align:right"> ${CUR}${t.lb!==t.calc&&!A?' <button class="x" data-envreset="1" title="Back to calculated" type="button">↩︎</button>':""}</td></tr>`;
+ $("note").style.display=t.net<0||t.small?"block":"none";$("note").textContent=t.net<0?"Reimbursements are more than the amount collected, so there is nothing to split.":"Profit is 30 SAR or less, so the coordinator fee is 50% instead of 30%.";
 }
 
 $("evAdd").onclick=()=>{const title=$("evTitle").value.trim();if(!title)return toast("Add an event title");
@@ -370,9 +423,9 @@ $("evPick").onchange=x=>{if(x.target.id==="evSel"){S.cur=x.target.value;VIEW=nul
 function stage(rows){rows=rows.map(r=>r.map(c=>String(c==null?"":c).trim())).filter(r=>r.some(Boolean));if(!rows.length)return toast("Nothing to read");
  PEND=rows;const n=Math.max(...rows.map(r=>r.length)),H=rows[0],g=(re)=>H.findIndex(h=>re.test(h));
  const op=(none)=>(none?`<option value="-1">— none —</option>`:"")+Array.from({length:n},(_,i)=>`<option value="${i}">${esc(n>1&&H[i]?H[i]:"Column "+(i+1))}</option>`).join("");
- $("colSel").innerHTML=op();$("mCol").innerHTML=op(1);$("dCol").innerHTML=op(1);$("phCol").innerHTML=op(1);$("momCol").innerHTML=op(1);
- const a=g(/name/i);$("colSel").value=a>=0?a:0;$("mCol").value=g(/member/i);$("dCol").value=g(/amount|price|fee|cost|due|pay/i);$("phCol").value=g(/phone|mobile|whats|contact|number/i);$("momCol").value=g(/mom|mother|parent|guardian/i);
- $("hasHdr").checked=a>=0||n>1;$("colBox").style.display="block"}
+ $("colSel").innerHTML=op();$("mCol").innerHTML=op(1);$("phCol").innerHTML=op(1);$("momCol").innerHTML=op(1);
+ const a=g(/name/i);$("colSel").value=a>=0?a:0;$("mCol").value=g(/member/i);$("phCol").value=g(/phone|mobile|whats|contact|number/i);$("momCol").value=g(/mom|mother|parent|guardian/i);
+ $("hasHdr").checked=false;$("colBox").style.display="block"}
 $("parse").onclick=()=>{const s=$("paste").value;if(!s.trim())return toast("Paste the list first");stage(s.replace(/\r/g,"").split("\n").map(l=>l.includes("\t")?l.split("\t"):csv(l)))};
 $("file").onchange=async x=>{const f=x.target.files[0];x.target.value="";if(!f)return;if(!window.XLSX)return toast("Excel reader didn’t load – paste instead");
  try{const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});stage(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:""}))}catch(err){toast("Couldn’t read that file")}};
@@ -420,19 +473,18 @@ $("clrArc").onclick=async()=>{const n=arch().length;if(n&&await ask("Permanently
 $("pdf").onclick=()=>{const e=ev();if(e)pdf(e)};
 
 
-const REPH=["Activity date","Your name","Activity name","Total attendees","Sign-in sheet uploaded","Unpaid no-shows (amount due)","No-shows forwarded to Huda","Money collected (SAR)","Envelope in activities folder","Issues / concerns","Photos sent (faces blurred)"];
+const REPH=["Activity date","Your name","Activity name","Total attendees","Unpaid no-shows (amount due)","Money collected (SAR)","Envelope in activities folder","Issues / concerns","Photos sent (faces blurred)"];
 const repRow=e=>{const r=e.rep||{},un=e.people.filter(p=>p.status==="no"&&!p.nsPaid);
- return[e.date||"",r.name||S.coord||ME||"",e.title,r.att!==undefined&&r.att!==""?r.att:inRows(e).length,r.sheet?"Yes":"No",un.length?un.map(p=>p.name+" ("+fm(dueOf(e,p))+")").join(", "):"None",un.length?(r.fwd?"Yes":"No"):"N/A",totals(e).T,r.env?"Yes":"No",r.issues||"",r.photos?"Yes":"No"]};
+ return[e.date||"",r.name||S.coord||ME||"",e.title,r.att!==undefined&&r.att!==""?r.att:inRows(e).length,un.length?un.map(p=>p.name+" ("+fm(dueOf(e,p))+")").join(", "):"None",totals(e).T,r.env?"Yes":"No – will be submitted: "+(r.envWhen||"not said"),r.issues||"",r.photos?"Yes":"No"]};
 const rp=()=>{const e=ev();return e&&!e.archived?(e.rep=e.rep||{}):null};
 $("repName").oninput=()=>{const r=rp();if(r){r.name=$("repName").value;S.coord=r.name;save()}};
 $("repAtt").oninput=()=>{const r=rp();if(r){r.att=$("repAtt").value;save()}};
 $("repCash").oninput=()=>{const r=rp();if(r){r.cash=$("repCash").value;save();render()}};
 $("repIssues").oninput=()=>{const r=rp();if(r){r.issues=$("repIssues").value;save()}};
-["sheet","fwd","env","photos"].forEach(k=>$("rp_"+k).onchange=()=>{const r=rp();if(r){r[k]=$("rp_"+k).checked;save()}});
-$("repPdf").onclick=()=>$("pdf").click();$("repXl").onclick=()=>$("xl").click();
-$("repTsv").onclick=()=>{const e=ev();if(e)cp(repRow(e).map(c=>String(c).replace(/[\t\r\n]+/g," ")).join("\t"))};
+["env","photos"].forEach(k=>$("rp_"+k).onchange=()=>{const r=rp();if(r){r[k]=$("rp_"+k).checked;save();render()}});$("repEnvWhen").oninput=()=>{const r=rp();if(r){r.envWhen=$("repEnvWhen").value;save()}};
+$("repPdf").onclick=()=>$("pdf").click();
 $("master").onclick=()=>{if(!window.XLSX)return toast("Excel tool didn’t load – check your connection");if(!S.events.length)return toast("No events yet");
- const l=[...S.events].sort((a,b)=>(a.date||"").localeCompare(b.date||"")),ws=XLSX.utils.aoa_to_sheet([REPH,...l.map(repRow)]);ws["!cols"]=REPH.map((h,i)=>({wch:i===9||i===5?40:18}));
+ const l=[...S.events].sort((a,b)=>(a.date||"").localeCompare(b.date||"")),ws=XLSX.utils.aoa_to_sheet([REPH,...l.map(repRow)]);ws["!cols"]=REPH.map((h,i)=>({wch:i===7||i===4?40:18}));
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Activity reports");saveFile("activity-reports-master.xlsx",XLSX.write(wb,{type:"array",bookType:"xlsx"}),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","Excel file")};
 async function saveFile(name,buf,mime,lab){mime=mime||"application/pdf";lab=lab||"PDF";
  const dl=window.claude&&claude.use?await claude.use("downloads").catch(()=>null):null;
@@ -441,7 +493,7 @@ async function saveFile(name,buf,mime,lab){mime=mime||"application/pdf";lab=lab|
 function sheetRows(e){const stt=p=>p.status==="in"?"Signed in":p.status==="no"?(p.nsPaid?"No show (paid)":"No show"):"Pending",hs=[...new Set(e.people.flatMap(p=>Object.keys(p.info||{})))].filter(h=>h!==e.nameCol);
  return[["Date","#","Name",...hs,"Status","Member?","Amount due (SAR)","Paid (SAR)","Time"],...e.people.map((p,k)=>{const n=p.status==="in";return[e.date||"",k+1,p.name,...hs.map(h=>(p.info||{})[h]||""),stt(p),n?p.type:"",dueOf(e,p),(n||p.nsPaid)?p.paid:"",n?p.t:""]})]}
 $("xl").onclick=()=>{const e=ev();if(!e)return;if(!window.XLSX)return toast("Excel tool didn’t load – check your connection");const t=totals(e);
- const sm=[["Event",e.title],["Date",e.date],["No-show amount outstanding",r2(e.people.filter(p=>p.status==="no"&&!p.nsPaid).reduce((a,p)=>a+dueOf(e,p),0))],[],["Total collected",t.T],...e.reimb.map(r=>["   "+(r.label||"Reimbursement"),-r.amt]),["Less reimbursements",-t.R],["Profit to split",t.net],[],...(t.small?[["50% Coordinator",t.co],["50% Library",t.lb]]:[["30% Coordinators",t.co],["20% Library",t.lb],["50% The Daar",t.dr]])];
+ const sm=[["Event",e.title],["Date",e.date],["No-show amount outstanding",r2(e.people.filter(p=>p.status==="no"&&!p.nsPaid).reduce((a,p)=>a+dueOf(e,p),0))],[],["Total collected",t.T],...e.reimb.map(r=>["   "+(r.label||"Reimbursement"),-r.amt]),["Less reimbursements",-t.R],["Profit to split",t.net],[],...[[(t.small?"50%":"30%")+" Coordinator fee",t.co],["Remainder for the envelope",t.lb]]];
  const wb=XLSX.utils.book_new(),a=XLSX.utils.aoa_to_sheet(sheetRows(e)),b=XLSX.utils.aoa_to_sheet(sm);a["!cols"]=[{wch:12},{wch:4},{wch:28}];b["!cols"]=[{wch:30},{wch:16}];
  XLSX.utils.book_append_sheet(wb,a,"Attendance");XLSX.utils.book_append_sheet(wb,b,"Summary");{const rr=repRow(e),rs=XLSX.utils.aoa_to_sheet(REPH.map((h,i)=>[h,rr[i]]));rs["!cols"]=[{wch:30},{wch:50}];XLSX.utils.book_append_sheet(wb,rs,"Report")}const nsr=e.people.filter(p=>p.status==="no"&&!p.nsPaid);if(nsr.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Name","Phone","Amount due (SAR)"],...nsr.map(p=>[p.name,p.phone||"",dueOf(e,p)]),["Total","",r2(nsr.reduce((a,p)=>a+dueOf(e,p),0))]]),"No-shows");
  const slug=e.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"").slice(0,40)||"event";
@@ -478,7 +530,7 @@ async function pdf(e){
  e.reimb.forEach(r=>L("   "+(r.label||"Reimbursement"),"− "+fm(r.amt)+" "+CUR,false,"#66736b"));
  L("Less reimbursements","− "+fm(t.R)+" "+CUR);L("Profit to split",fm(t.net)+" "+CUR,true);
  y+=6;rule(y);y+=44;
- if(t.small){L("50%  Coordinator",fm(t.co)+" "+CUR);L("50%  Library",fm(t.lb)+" "+CUR)}else{L("30%  Coordinators",fm(t.co)+" "+CUR);L("20%  Library",fm(t.lb)+" "+CUR);L("50%  The Daar",fm(t.dr)+" "+CUR);}
+ L((t.small?"50%":"30%")+"  Coordinator fee",fm(t.co)+" "+CUR);L("Remainder for the envelope",fm(t.lb)+" "+CUR,true);
  const ns=e.people.filter(p=>p.status==="no"&&!p.nsPaid);if(ns.length){if(y+(ns.length+3)*46>H-M)np();y+=40;f("700",32);T("Unpaid no-shows ("+ns.length+")",M,y);y+=18;rule(y,"#1d2b24");y+=44;ns.forEach(p=>{f("400",26);T(fit(p.name+(p.mom?" – "+p.mom:"")+(p.phone?" ("+p.phone+")":""),700),M,y);T(fm(dueOf(e,p))+" "+CUR,R,y,"right");y+=46});f("900",26);T("Total outstanding",M,y);T(fm(ns.reduce((a,p)=>a+dueOf(e,p),0))+" "+CUR,R,y,"right")}
  pg.forEach((cv,i)=>{const k=cv.getContext("2d");k.font="400 20px "+FF;k.fillStyle="#66736b";k.textAlign="right";k.fillText("Page "+(i+1)+" of "+pg.length,R,H-40);k.textAlign="left";k.fillText("Generated "+new Date().toLocaleDateString("en-GB"),M,H-40)});
  const d=new window.jspdf.jsPDF({unit:"pt",format:"a4"});
@@ -574,7 +626,7 @@ function renderVol(){
  $("vKpi").innerHTML=`<div class="kpi k1"><b>${r2(all.reduce((a,v)=>a+v.hrs,0))}</b><span>Hours this month</span></div><div class="kpi k2"><b>${all.length}</b><span>Entries</span></div><div class="kpi k3"><b>${new Set(all.map(v=>v.name.toLowerCase())).size}</b><span>Volunteers</span></div>`;
  $("vNames").innerHTML=[...new Set(C.vol.map(v=>v.name))].sort().map(n=>`<option value="${esc(n)}">`).join("");
  $("vList").innerHTML=rows.length?`<table><thead><tr><th>Date</th><th>Name</th><th>Group</th><th>Activity</th><th class="n">Hours</th><th></th></tr></thead><tbody>${rows.map(v=>`<tr><td>${dmy(v.date)}</td><td>${esc(v.name)}</td><td>${esc(v.grp)}</td><td>${esc(v.task)}</td><td class="n">${v.hrs}</td><td><button class="x" data-vd="${v.id}" aria-label="Remove entry">✕</button></td></tr>`).join("")}</tbody></table>`:`<p class="empty">No hours logged for this month yet.</p>`}
-function renderCV(){renderPlan();renderVol();renderMyHours();renderNotice();ensureCal();renderChecker();applyChecks();renderCoach()}
+function renderCV(){renderPlan();renderVol();renderMyHours();renderNotice();renderImgs();ensureCal();renderChecker();applyChecks();renderCoach()}
 document.querySelectorAll("[data-vg]").forEach(b=>b.onclick=()=>{VG=b.dataset.vg;document.querySelectorAll("[data-vg]").forEach(x=>x.classList.toggle("on",x===b))});
 $("vForm").onsubmit=e=>{e.preventDefault();let name=$("vName").value.trim().replace(/\s+/g," "),hrs=+$("vHrs").value;if(!name||!(hrs>0)||hrs>12)return toast("Check the name and hours");
  const ex=C.vol.find(v=>v.name.toLowerCase()===name.toLowerCase());if(ex)name=ex.name;
@@ -599,11 +651,11 @@ async function xRun(mode){const m=$("xMonth").value;if(!m)return toast("Pick a m
  add("Volunteer logs",[["Date","Name","Group","Activity / role","Hours"],...vl.map(v=>[v.date,v.name,v.grp,v.task,v.hrs]),[],["Total","","","",r2(vl.reduce((a,v)=>a+v.hrs,0))]],[12,26,9,34,8]);
  const tv={};vl.forEach(v=>{const k=v.name.toLowerCase(),o=tv[k]||(tv[k]={n:v.name,g:new Set(),c:0,h:0});o.g.add(v.grp);o.c++;o.h+=v.hrs});
  add("Volunteer totals",[["Name","Group","Entries","Hours"],...Object.values(tv).sort((a,b)=>a.n.localeCompare(b.n)).map(o=>[o.n,[...o.g].join(" / "),o.c,r2(o.h)])],[28,12,9,9]);
- add("Activity reports",[REPH,...evs.map(repRow)],[12,18,28,10,12,40,12,12,12,40,12]);
+ add("Activity reports",[REPH,...evs.map(repRow)],[12,18,28,10,40,12,26,40,12]);
  const stt=p=>p.status==="in"?"Signed in":p.status==="no"?(p.nsPaid?"No show (paid)":"No show"):"Pending";
  add("Attendance",[["Date","Event","Name","Phone","Status","Member?","Amount due (SAR)","Paid (SAR)","Time"],...evs.flatMap(e=>e.people.map(p=>{const n=p.status==="in";return[e.date||"",e.title,p.name,p.phone||"",stt(p),n?p.type:"",dueOf(e,p),(n||p.nsPaid)?p.paid:"",n?p.t:""]}))],[12,28,28,16,15,12,14,10,8]);
- add("Financials",[["Date","Event","Coordinator","Signed in","Collected (SAR)","Reimbursements (SAR)","Profit (SAR)","Split rule","Coordinator(s)","Library","The Daar","Unpaid no-shows","Unpaid amount (SAR)","Reimbursement items"],...evs.map(e=>{const t=totals(e),un=e.people.filter(p=>p.status==="no"&&!p.nsPaid);
-  return[e.date||"",e.title,(e.rep&&e.rep.name)||"",inRows(e).length,t.T,t.R,t.net,t.small?"50/50 coordinator & library":"30/20/50",t.co,t.lb,t.dr,un.length,r2(un.reduce((a,p)=>a+dueOf(e,p),0)),e.reimb.map(r=>(r.label||"item")+" ("+fm(r.amt)+")").join(", ")]})],[12,28,18,10,14,18,12,24,14,10,10,12,16,40]);
+ add("Financials",[["Date","Event","Coordinator","Signed in","Collected (SAR)","Reimbursements (SAR)","Profit (SAR)","Coordinator fee %","Coordinator fee (SAR)","Remainder for envelope (SAR)","Unpaid no-shows","Unpaid amount (SAR)","Reimbursement items"],...evs.map(e=>{const t=totals(e),un=e.people.filter(p=>p.status==="no"&&!p.nsPaid);
+  return[e.date||"",e.title,(e.rep&&e.rep.name)||"",inRows(e).length,t.T,t.R,t.net,t.small?"50%":"30%",t.co,t.lb,un.length,r2(un.reduce((a,p)=>a+dueOf(e,p),0)),e.reimb.map(r=>(r.label||"item")+" ("+fm(r.amt)+")").join(", ")]})],[12,28,18,10,14,18,12,14,16,22,12,16,40]);
  const note=`${m}: ${pl.length} calendar activities · ${vl.length} volunteer entries · ${evs.length} sign-in events.`;
  if(mode==="sheet"){toast("Sending to Google Sheet…");try{const r=await api("/sheet",{month:m,sheets:SH});if(r&&r.ok){toast("✅ Sent to Google Sheet");$("xNote").textContent=note+" Tabs are named like “Calendar "+m+"”."}else toast("⚠️ "+((r&&r.error)||"Couldn’t send"))}catch(x){toast("⚠️ Couldn’t reach the server")}return}
  saveFile("library-"+m+".xlsx",XLSX.write(wb,{type:"array",bookType:"xlsx"}),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","Excel file");$("xNote").textContent=note}
@@ -619,7 +671,7 @@ function setMe(n){ME=n.trim();try{localStorage.setItem("clMe",ME)}catch(x){}pain
 document.addEventListener("click",e=>{
  if(e.target.id==="chgMe"){$("gName").value=ME;$("gate").style.display="flex"}
  const g=e.target.closest("[data-go]");if(g)go(g.dataset.go);
- const sh=e.target.closest("[data-show]");if(sh){const c=document.querySelector('#t_sign [data-step="'+sh.dataset.show+'"]');if(c){c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.add("pulse");setTimeout(()=>c.classList.remove("pulse"),1800)}}
+ const sh=e.target.closest("[data-show]");if(sh){const c=document.querySelector('#t_sign [data-step="'+sh.dataset.show+'"]');if(c){c.classList.remove("cl");c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.add("pulse");setTimeout(()=>c.classList.remove("pulse"),1800)}}
  if(e.target.id==="moneyOk"){const x=ev();if(x&&!x.archived){x.moneyOk=true;save();render()}}
  const st=e.target.closest("[data-start]");if(st){startFromNotice(st.dataset.start);return}
  const ed=e.target.closest("[data-edit]");if(ed){CM={k:"edit",id:ed.dataset.edit};drawCM();return}
@@ -659,10 +711,10 @@ $("evForm").onsubmit=e=>{e.preventDefault();const g=id=>$(id).value.trim(),di=$(
 function renderNotice(){const L=C.notice.slice().sort((a,b)=>(a.dateIso||"").localeCompare(b.dateIso||""));
  $("evList").innerHTML=L.length?L.map(v=>`<div class="ri link" data-m="ev" data-id="${v.id}"><span><b>${esc(v.title)}</b><br><small>${esc(v.date)} · ${esc(v.time)} · ${esc(v.co)}</small></span><span class="rr">${v.fl==="YES"?`<span class="pill ${v.flyerDone?"ok":""}">🎨 ${v.flyerDone?"Flyer done":"Flyer needed"}</span>`:""}<button class="btn ghost sm" data-edit="${v.id}">✏️ Edit</button><button class="btn sm" data-start="${v.id}">▶ Start sign-in</button></span></div>`).join(""):'<p class="empty">No events posted yet – start on the “Submit to PR” tab.</p>';
  const cur=$("evFrom").value;$("evFrom").innerHTML='<option value="">— Blank event —</option>'+L.map(v=>`<option value="${v.id}">${esc(v.title)} (${esc(v.date)})</option>`).join("");$("evFrom").value=cur}
-const NBX=()=>{const o=get("notice",$("evFrom").value);return o?{priceM:r2(parseFloat(o.fm)||0),priceN:r2(parseFloat(o.fn)||0),nbId:o.id}:{}};
+const NBX=()=>{const o=get("notice",$("evFrom").value);return o?{priceM:r2(parseFloat(o.fm)||0),priceN:r2(parseFloat(o.fn)||0),nbId:o.id,owner:ME}:{owner:ME}};
 $("evFrom").onchange=()=>{const o=get("notice",$("evFrom").value);if(o){$("evTitle").value=o.title;if(o.dateIso)$("evDate").value=o.dateIso}};
 function startFromNotice(id){const o=get("notice",id);if(!o)return;let e=S.events.find(x=>x.nbId===id&&!x.archived);
- if(!e){e={id:uid(),title:o.title,date:o.dateIso||"",people:[],reimb:[],bring:"",deadline:"Friday 2pm",priceM:r2(parseFloat(o.fm)||0),priceN:r2(parseFloat(o.fn)||0),nbId:o.id};S.events.unshift(e)}
+ if(!e){e={id:uid(),title:o.title,date:o.dateIso||"",people:[],reimb:[],bring:"",deadline:"Friday 2pm",priceM:r2(parseFloat(o.fm)||0),priceN:r2(parseFloat(o.fn)||0),nbId:o.id,owner:ME};S.events.unshift(e)}
  S.cur=e.id;VIEW=null;save();closeM();go("t_sign");render();toast("📋 Sign-in started for “"+o.title+"”");celebrate()}
 
 // ===== checker =====
@@ -702,21 +754,23 @@ function renderStc(){const un=C.noshows.filter(r=>!r.paid),cur=$("stcWho").value
 $("stcWho").onchange=$("stcNum").oninput=()=>{try{localStorage.setItem("clStc",$("stcNum").value)}catch(x){}stcKey="";renderStc()};
 $("stcWa").onclick=()=>{const r=get("noshows",$("stcWho").value);if(!r)return toast("Pick someone first");const m=$("stcMsg").value;if(!r.phone){cp(m);return toast("No phone number saved – message copied")}wa(m,waNum(r.phone))};
 $("stcCp").onclick=()=>cp($("stcMsg").value);
-function renderChecker(){const w=C.lists.filter(l=>l.st==="check");
+const liveEv=id=>!id||S.events.some(e=>e.id===id&&!e.archived);
+function renderChecker(){const w=C.lists.filter(l=>l.st==="check"&&!l.closed&&liveEv(l.eid));
  $("cList").innerHTML=w.map(l=>`<div class="ri link" data-m="chk" data-id="${l.id}"><span><b>${esc(l.title)}</b><br><small>${l.names.filter(n=>!n.x).length} names${l.edate?" · "+esc(l.edate):""}${l.names.some(n=>n.fresh)?" · ✨ new names added":""}</small></span><span class="pill">Check</span></div>`).join("")||'<p class="empty">All lists are checked 🎉</p>';
  const q=[];C.lists.filter(l=>l.nsSent).forEach(l=>l.names.forEach((n,i)=>{if(!n.x&&n.ns&&!n.nsRec)q.push({l,i,n})}));
- $("nsQ").innerHTML=(q.map(o=>`<div class="ri"><span><b>${esc(o.n.n)}</b> · ${fm(o.n.amt||0)} SAR<br><small>${esc(o.l.title)}${o.l.edate?" · "+esc(o.l.edate):""}${contact(o.n)?" · "+esc(contact(o.n)):""}</small></span><button class="btn sm" data-ns="add" data-l="${o.l.id}" data-i="${o.i}">Add to list</button></div>`).join("")+(q.length?`<button class="btn" data-ns="all">Add all (${q.length})</button>`:""))||'<p class="empty">No no-shows waiting.</p>';
+ $("nsQ").innerHTML=(q.map(o=>`<div class="ri"><span><b>${esc(o.n.n)}</b> · ${fm(o.n.amt||0)} SAR<br><small>${esc(o.l.title)}${o.l.edate?" · "+esc(o.l.edate):""}${contact(o.n)?" · "+esc(contact(o.n)):""}</small></span><span class="rr"><button class="btn sm" data-ns="add" data-l="${o.l.id}" data-i="${o.i}">Add to list</button><button class="btn ghost sm" data-ns="dismiss" data-l="${o.l.id}" data-i="${o.i}">Remove</button></span></div>`).join("")+(q.length?`<button class="btn" data-ns="all">Add all (${q.length})</button>`:""))||'<p class="empty">No no-shows waiting.</p>';
  const cnt={};C.noshows.forEach(r=>{const k=r.n.toLowerCase();cnt[k]=(cnt[k]||0)+1});
  const un=C.noshows.filter(r=>!r.paid),owed=r2(un.reduce((a,r)=>a+(r.amt||0),0));
- $("nsL").innerHTML=C.noshows.length?`<table><thead><tr><th>Name</th><th>Mom / phone</th><th>Event</th><th>Date</th><th class="n">Owed</th><th>No-shows</th><th></th></tr></thead><tbody>${C.noshows.slice().sort((a,b)=>(b.dt||"").localeCompare(a.dt||"")).map(r=>`<tr style="${r.paid?"opacity:.5":""}"><td>${esc(r.n)}</td><td>${esc(contact(r))}</td><td>${esc(r.ev||"")}</td><td>${esc(r.edate||dmy(r.dt))}</td><td class="n">${r.paid?"✅ paid":fm(r.amt||0)+" SAR"}</td><td>${cnt[r.n.toLowerCase()]}×</td><td style="white-space:nowrap"><button class="btn ghost sm" data-ns="paid" data-id="${r.id}">${r.paid?"Undo":"Paid ✓"}</button> <button class="x" data-ns="del" data-id="${r.id}" aria-label="Remove">✕</button></td></tr>`).join("")}</tbody></table>`:'<p class="empty">The no-show list is empty.</p>';
+ $("nsL").innerHTML=C.noshows.length?`<table><thead><tr><th>Name</th><th>Mom / phone</th><th>Event</th><th>Date</th><th class="n">Owed</th><th>No-shows</th><th></th></tr></thead><tbody>${C.noshows.slice().sort((a,b)=>(b.dt||"").localeCompare(a.dt||"")).map(r=>`<tr style="${r.paid?"opacity:.5":""}"><td>${esc(r.n)}</td><td>${esc(contact(r))}</td><td>${esc(r.ev||"")}</td><td>${esc(r.edate||dmy(r.dt))}</td><td class="n">${r.paid?"✅ paid":fm(r.amt||0)+" SAR"}</td><td>${cnt[r.n.toLowerCase()]}×</td><td style="white-space:nowrap"><button class="btn ghost sm" data-ns="paid" data-id="${r.id}">${r.paid?"Undo":"Paid ✓"}</button> <button class="btn red sm" data-ns="del" data-id="${r.id}">🗑 Delete</button></td></tr>`).join("")}</tbody></table>`:'<p class="empty">The no-show list is empty.</p>';
  $("nsTot").innerHTML=`💰 Total owed: <b>${fm(owed)} SAR</b> · ${un.length} unpaid ${un.length===1?"person":"people"}`;
  renderStc()}
 const recNs=(l,idx)=>{idx.forEach(i=>{const n=l.names[i];put("noshows",{id:Date.now().toString(36)+uid(),n:n.n,mom:n.mom||"",phone:n.phone||"",amt:n.amt||0,ev:l.title,edate:l.edate||"",dt:todayISO(),paid:false,lid:l.id})});put("lists",{...l,names:l.names.map((n,i)=>idx.includes(i)?{...n,nsRec:true}:n)})};
-$("t_chk").onclick=e=>{const a=e.target.dataset.ns;if(!a)return;
+$("t_chk").onclick=async e=>{const a=e.target.dataset.ns;if(!a)return;
  if(a==="add"){const l=get("lists",e.target.dataset.l);if(l){recNs(l,[+e.target.dataset.i]);toast("Added to the no-show list");celebrate()}}
  else if(a==="all"){C.lists.filter(l=>l.nsSent).forEach(l=>{const idx=[];l.names.forEach((n,i)=>{if(!n.x&&n.ns&&!n.nsRec)idx.push(i)});if(idx.length)recNs(get("lists",l.id),idx)});toast("All added to the no-show list");celebrate()}
  else if(a==="paid"){const r=get("noshows",e.target.dataset.id);if(r){put("noshows",{...r,paid:!r.paid});if(!r.paid)celebrate()}}
- else if(a==="del")del("noshows",e.target.dataset.id)};
+ else if(a==="dismiss"){const l=get("lists",e.target.dataset.l),i=+e.target.dataset.i;if(l)put("lists",{...l,names:l.names.map((x,k)=>k===i?{...x,ns:false}:x)});toast("Removed from the queue")}
+ else if(a==="del"){const r=get("noshows",e.target.dataset.id);if(r&&await ask("Delete "+r.n+" from the no-show list?","Delete"))del("noshows",r.id)}};
 $("nmAdd").onclick=()=>{const n=$("nmName").value.trim();if(!n)return toast("Add a name");const d=$("nmDate").value;
  put("noshows",{id:Date.now().toString(36)+uid(),n,ev:$("nmEv").value.trim()||"Added manually",edate:dmy(d),dt:d||todayISO(),amt:r2($("nmAmt").value),mom:$("nmMom").value.trim(),phone:$("nmPhone").value.trim(),paid:false});
  ["nmName","nmEv","nmAmt","nmMom","nmPhone"].forEach(i=>$(i).value="");toast("Added to the no-show list");celebrate()};
@@ -724,17 +778,34 @@ $("nsWa").onclick=()=>{const un=C.noshows.filter(r=>!r.paid);if(!un.length)retur
  wa("Assalamu 'alaykum, here is the current no-show list:\n\n"+un.map((r,i)=>`${i+1}. ${r.n}${r.mom?" (mom: "+r.mom+")":""}${r.phone?" "+r.phone:""} – ${r.ev||""}${r.edate?" "+r.edate:""} – ${fm(r.amt||0)} SAR`).join("\n")+`\n\nTotal owed: ${fm(un.reduce((a,r)=>a+(r.amt||0),0))} SAR`)};
 
 // ===== coordinator <-> checker =====
+function nameClash(e){const g={};e.people.forEach(p=>{p.base=p.base||p.name;(g[p.base.toLowerCase()]=g[p.base.toLowerCase()]||[]).push(p)});
+ Object.values(g).forEach(a=>a.forEach(p=>{p.name=(a.length>1&&p.mom)?p.base+" ("+p.mom+")":p.base}))}
+$("imp").onclick=()=>{const e=ev();if(!e||!PEND)return;const c=+$("colSel").value,mc=+$("mCol").value,pc=+$("phCol").value,mm=+$("momCol").value,hh=$("hasHdr").checked;
+ const hd=PEND[0].map((h,i)=>hh&&h?h:"Column "+(i+1));e.nameCol=hd[c];
+ const key=(b,m)=>b.toLowerCase()+"|"+(m||"").toLowerCase(),have=new Set(e.people.map(p=>key(p.base||p.name,p.mom)));let add=0,dup=0;
+ PEND.slice(hh?1:0).forEach(r=>{const nm=(r[c]||"").trim().replace(/\s+/g," ");if(!nm)return;const mom=mm>=0?(r[mm]||"").trim():"",k=key(nm,mom);if(have.has(k)){dup++;return}have.add(k);
+  const info={};r.forEach((v,i)=>{if(v&&!/^timestamp$/i.test(hd[i]||""))info[hd[i]||"Column "+(i+1)]=v});
+  let type="Member";if(mc>=0){const v=r[mc]||"";type=/non|^no\b/i.test(v)?"Non-member":"Member"}
+  e.people.push({id:uid(),name:nm,base:nm,status:"",type,paid:0,t:"",due:null,info,phone:pc>=0?(r[pc]||"").trim():"",mom});add++});
+ nameClash(e);PEND=null;$("colBox").style.display="none";$("paste").value="";save();render();toast("✅ "+add+" added"+(dup?" · "+dup+" already listed":""))};
+function dropChk(e){const l=chkList(e);if(!l)return;const pend=l.nsSent&&l.names.some(n=>!n.x&&n.ns&&!n.nsRec);if(pend)put("lists",{...l,closed:true,st:"done"});else del("lists",l.id)}
+
 const LID=e=>"L"+e.id,chkList=e=>C.lists.find(l=>l.id===LID(e));
 function sendChk(e,ns){const old=chkList(e),names=e.people.map(p=>{const o=(old&&old.names.find(n=>n.n.toLowerCase()===p.name.toLowerCase()))||null;
  return{n:p.name,mom:p.mom||"",phone:p.phone||"",amt:dueOf(e,p),x:!!(o&&o.x),fresh:!!old&&!o,ns:ns?(p.status==="no"&&!p.nsPaid):!!(o&&o.ns),nsRec:!!(o&&o.nsRec)}});
  const same=!!old&&old.st==="done"&&names.every(n=>old.names.some(o=>o.n.toLowerCase()===n.n.toLowerCase()));
  put("lists",{id:LID(e),eid:e.id,title:e.title,edate:e.date?dmy(e.date):"",names,st:ns?(old?old.st:"done"):(same?"done":"check"),nsSent:ns?true:!!(old&&old.nsSent),chkTs:old?old.chkTs:undefined,chkBy:old?old.chkBy:undefined})}
 $("sendChk").onclick=()=>{const e=ev();if(!e||e.archived)return;if(!e.people.length)return toast("Add names to the list first");sendChk(e,false);toast("🔎 Sent to the checker");render()};
-$("amAdd").onclick=()=>{const e=ev();if(!e||e.archived)return;const n=$("amName").value.trim();if(!n)return toast("Add a name");if(e.people.some(p=>p.name.toLowerCase()===n.toLowerCase()))return toast("That name is already on the list");
- e.people.push({id:uid(),name:n,status:"",type:"Member",paid:0,t:"",due:null,info:{},phone:$("amPhone").value.trim(),mom:$("amMom").value.trim()});["amName","amMom","amPhone"].forEach(i=>$(i).value="");save();render();toast("➕ Added – send the list to the checker again")};
-function applyChecks(){let ch=false;S.events.forEach(e=>{if(e.archived)return;const l=chkList(e);
- if(l&&l.st==="done"&&l.chkTs&&e.chkTs!==l.chkTs){const bad=new Set(l.names.filter(n=>n.x).map(n=>n.n.toLowerCase()));e.chkRemoved=e.people.filter(p=>bad.has(p.name.toLowerCase())).map(p=>p.name);e.people=e.people.filter(p=>!bad.has(p.name.toLowerCase()));e.chkTs=l.chkTs;ch=true}});
- if(ch){save();render()}}
+$("amAdd").onclick=()=>{const e=ev();if(!e||e.archived)return;const n=$("amName").value.trim();if(!n)return toast("Add a name");const mom=$("amMom").value.trim();if(e.people.some(p=>((p.base||p.name).toLowerCase()+"|"+(p.mom||"").toLowerCase())===(n.toLowerCase()+"|"+mom.toLowerCase())))return toast("That name is already on the list");
+ e.people.push({id:uid(),name:n,base:n,status:"",type:"Member",paid:0,t:"",due:null,info:{},phone:$("amPhone").value.trim(),mom});nameClash(e);["amName","amMom","amPhone"].forEach(i=>$(i).value="");save();render();toast("➕ Added – send the list to the checker again")};
+function announceChecked(e){const rm=e.chkRemoved||[];$("annT").textContent="Your event has been checked!";
+ $("annS").innerHTML=`<b>${esc(e.title)}</b><br>${rm.length?rm.length+" name"+(rm.length>1?"s were":" was")+" removed from your list: "+esc(rm.join(", ")):"Nobody needed removing."}<br>⭐ Your WhatsApp sign-up list is ready to build and share.`;$("ann").style.display="flex";celebrate(true)}
+$("annOk").onclick=()=>{$("ann").style.display="none"};
+function applyChecks(){let ch=false;const news=[];S.events.forEach(e=>{if(e.archived)return;const l=chkList(e);
+ if(l&&l.st==="done"&&l.chkTs&&e.chkTs!==l.chkTs){const bad=new Set(l.names.filter(n=>n.x).map(n=>n.n.toLowerCase()));e.chkRemoved=e.people.filter(p=>bad.has(p.name.toLowerCase())).map(p=>p.name);e.people=e.people.filter(p=>!bad.has(p.name.toLowerCase()));e.chkTs=l.chkTs;ch=true;
+  if(e.owner?e.owner===ME:l.chkBy!==ME)news.push(e)}});
+ if(ch){save();render()}
+ if(news.length){const c4=document.querySelector('#t_sign [data-step="4"]');if(c4){c4.classList.remove("cl");c4.classList.add("pulse");setTimeout(()=>c4.classList.remove("pulse"),1800)}announceChecked(news[0])}}
 ["bPost","cPost","wPost"].forEach(id=>{const f=$(id).onclick;$(id).onclick=function(){const r=f.apply(this,arguments),e=ev();if(e&&!e.archived&&$("postTxt").value.trim()&&!e.posted){e.posted=true;save();renderCoach()}return r}});
 {const f=$("bNs").onclick;$("bNs").onclick=function(){const r=f.apply(this,arguments),e=ev();if(e&&!e.archived&&e.people.some(p=>p.status==="no"&&!p.nsPaid)&&$("nsTxt").value.trim()){sendChk(e,true);e.nsSent=true;save();renderCoach();toast("🔎 No-show list sent straight to the checker")}return r}}
 
@@ -743,15 +814,15 @@ const stt2=p=>p.status==="in"?"Signed in":p.status==="no"?(p.nsPaid?"No show (pa
 function eventPayload(e){const t=totals(e),un=e.people.filter(p=>p.status==="no"&&!p.nsPaid),id="E-"+e.id;
  return{action:"event",eventId:id,sheets:{
   "Activity reports":{header:[...REPH,"Event ID"],rows:[[...repRow(e),id]]},
-  "Financials":{header:["Date","Event","Coordinator","Signed in","Collected (SAR)","Reimbursements (SAR)","Profit (SAR)","Split rule","Coordinator(s)","Library","The Daar","Unpaid no-shows","Unpaid amount (SAR)","Reimbursement items","Event ID"],
-   rows:[[e.date||"",e.title,(e.rep&&e.rep.name)||"",inRows(e).length,t.T,t.R,t.net,t.small?"50/50 coordinator & library":"30/20/50",t.co,t.lb,t.dr,un.length,r2(un.reduce((a,p)=>a+dueOf(e,p),0)),e.reimb.map(r=>(r.label||"item")+" ("+fm(r.amt)+")").join(", "),id]]},
+  "Financials":{header:["Date","Event","Coordinator","Signed in","Collected (SAR)","Reimbursements (SAR)","Profit (SAR)","Coordinator fee %","Coordinator fee (SAR)","Remainder for envelope (SAR)","Unpaid no-shows","Unpaid amount (SAR)","Reimbursement items","Event ID"],
+   rows:[[e.date||"",e.title,(e.rep&&e.rep.name)||"",inRows(e).length,t.T,t.R,t.net,t.small?"50%":"30%",t.co,t.lb,un.length,r2(un.reduce((a,p)=>a+dueOf(e,p),0)),e.reimb.map(r=>(r.label||"item")+" ("+fm(r.amt)+")").join(", "),id]]},
   "Attendance":{header:["Date","Event","Name","Mom / parent","Phone","Status","Member?","Amount due (SAR)","Paid (SAR)","Time","Form answers","Event ID"],
    rows:e.people.map(p=>{const n=p.status==="in";return[e.date||"",e.title,p.name,p.mom||"",p.phone||"",stt2(p),n?p.type:"",dueOf(e,p),(n||p.nsPaid)?p.paid:"",n?p.t:"",Object.entries(p.info||{}).filter(([k])=>k!==e.nameCol).map(([k,v])=>k+": "+v).join("; "),id]})}}}}
 $("shSend").onclick=async()=>{const e=ev();if(!e||e.archived)return;$("shSend").disabled=true;toast("Sending to the Google Sheet…");
  try{const r=await api("/sheet",eventPayload(e));if(r&&r.ok){e.sheetSent=Date.now();save();render();toast(r.preview?"✅ Sent (preview only – nothing really sent)":"✅ Added to the Google Sheet")}else toast("⚠️ "+((r&&r.error)||"Couldn’t send"))}catch(x){toast("⚠️ Couldn’t reach the server")}
  $("shSend").disabled=false};
 
-{const f=$("close").onclick;$("close").onclick=async function(){const e=ev();if(e&&!e.archived&&!e.sheetSent&&!await ask("You haven’t sent this event to the Google Sheet yet. Close it anyway?","Close anyway"))return;return f.apply(this,arguments)}}
+{const f=$("close").onclick;$("close").onclick=async function(){const e=ev();if(e&&!e.archived&&!e.sheetSent&&!await ask("You haven’t sent this event to the Google Sheet yet. Close it anyway?","Close anyway"))return;const r=await f.apply(this,arguments);if(e&&e.archived)dropChk(e);return r}}
 
 // ===== volunteer: my hours =====
 const myLogs=n=>{n=(n||"").trim().toLowerCase();return n?C.vol.filter(v=>v.name.toLowerCase()===n):[]};
@@ -763,15 +834,54 @@ $("vMyDl").onclick=()=>{const n=$("vMy").value.trim(),L=myLogs(n).sort((a,b)=>(a
  const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([["Name",L[0].name],[],["Date","Group","Activity / role","Hours"],...L.map(v=>[v.date,v.grp,v.task,v.hrs]),[],["Total","","",r2(L.reduce((a,v)=>a+v.hrs,0))]]);ws["!cols"]=[{wch:14},{wch:10},{wch:36},{wch:8}];
  XLSX.utils.book_append_sheet(wb,ws,"My hours");saveFile("volunteer-hours-"+(L[0].name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"")||"me")+".xlsx",XLSX.write(wb,{type:"array",bookType:"xlsx"}),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","Excel file")};
 
+// ===== saved events, big banner, collapsing sections =====
+const AUTO={};
+function paintPick(){const op=S.events.filter(e=>!e.archived);$("evPick").innerHTML=op.length?op.map(e=>`<div class="ri"><span><b>${esc(e.title)}</b><br><small>${esc(e.date?dmy(e.date):"no date")} · ${e.people.length} name${e.people.length===1?"":"s"}</small></span><span class="rr"><button class="btn sm" data-open="${e.id}">Open</button><button class="btn red sm" data-delev="${e.id}">🗑 Delete</button></span></div>`).join(""):'<p class="empty">No saved events yet.</p>'}
+function paintCards(e,A,done){const card=k=>document.querySelector('#t_sign [data-step="'+k+'"]'),all=[1,2,3,4,5,6,7,8,9];
+ let anc=null,top0=0;for(const c of document.querySelectorAll("#t_sign .card[data-step]")){const r=c.getBoundingClientRect();if(r&&r.bottom>60&&r.height>0&&c.offsetParent!==null){anc=c;top0=r.top;break}}
+ if(!e){const c=card(1);if(c){c.classList.remove("cl");c.classList.remove("dn")}$("evBanner").style.display="none";return}
+ $("evBanner").style.display="block";$("evBanner").innerHTML=`<div class="k">${A?"CLOSED EVENT":"SIGN-IN SHEET FOR"}</div><div class="t">${esc(e.title)}</div><div class="d">${e.date?esc(dmy(e.date)):"no date set"}</div><button class="btn sm" id="evChange" type="button">Change event</button>`;
+ if(A){all.forEach(k=>{const c=card(k);if(c)c.classList.remove("cl")});return}
+ const rule=[done[0],done[1],done[2],done[4],done[6],done[6],done[6],done[7],false];
+ rule.forEach((d,i)=>{const k=i+1,c=card(k);if(!c)return;const key=e.id+"|"+k,was=AUTO[key];AUTO[key]=d;c.classList.toggle("dn",!!done[i]);if(d&&was!==true)c.classList.add("cl");else if(!d&&was===true)c.classList.remove("cl")});
+ if(anc){const r=anc.getBoundingClientRect();if(r){const dy=r.top-top0;if(Math.abs(dy)>1)window.scrollBy(0,dy)}}}
+document.addEventListener("click",async e=>{
+ const h=e.target.closest("#t_sign .card[data-step]>h2");if(h&&h.parentElement.dataset.step!=="9"&&!e.target.closest("button,a,input,select"))h.parentElement.classList.toggle("cl");
+ if(e.target.id==="evChange"){const c=document.querySelector('#t_sign [data-step="1"]');if(c){c.classList.remove("cl");c.scrollIntoView({behavior:"smooth",block:"start"})}}
+ const o=e.target.closest("[data-open]");if(o){const id=o.dataset.open;S.cur=id;VIEW=null;AUTO[id+"|1"]=undefined;save();render();window.scrollTo({top:0,behavior:"smooth"});return}
+ const d=e.target.closest("[data-delev]");if(d){const ev2=S.events.find(x=>x.id===d.dataset.delev);if(!ev2)return;
+  if(!await ask("Delete “"+ev2.title+"” from your saved events? Its names, sign-ins and money will be removed for good.","Delete"))return;
+  const l=chkList(ev2);if(l)del("lists",l.id);S.events=S.events.filter(x=>x!==ev2);if(S.cur===ev2.id)S.cur=null;save();render();toast("🗑 Event deleted")}});
+$("moneyBtn").onclick=()=>{const x=ev();if(x&&!x.archived){x.moneyOk=true;save();render()}};
+$("repDone").onclick=()=>{const x=ev();if(x&&!x.archived){x.repDone=true;save();render()}};
+
+// ===== pictures for events with no flyer =====
+const dataUrlOf=(file,max,q)=>new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight;const s=Math.min(1,max/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);const cv=document.createElement("canvas");cv.width=w;cv.height=h;const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);res(cv.toDataURL("image/jpeg",q))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("bad image"))};im.src=u});
+function renderImgs(){const L=C.notice.filter(o=>o.fl==="NO"),cur=$("imgEv").value;
+ $("imgEv").innerHTML=L.length?L.map(o=>`<option value="${o.id}">${esc(o.title)} (${esc(o.date)})</option>`).join(""):'<option value="">No events without a flyer yet</option>';if(L.some(o=>o.id===cur))$("imgEv").value=cur;
+ const by={};C.imgm.forEach(m=>(by[m.eventId]=by[m.eventId]||[]).push(m));
+ $("imgList").innerHTML=Object.keys(by).length?Object.keys(by).map(id=>{const o=get("notice",id);return `<div class="ri" style="display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>${esc(o?o.title:"(event removed)")}</b><button class="btn red sm" data-imgall="${id}">🗑 Delete all (${by[id].length})</button></div><div class="thumbs">${by[id].slice().sort((a,b)=>(a.ts||0)-(b.ts||0)).map(m=>`<div class="th"><img src="${m.thumb}" alt="${esc(m.name)}" data-imgv="${m.id}"><button class="x" data-imgd="${m.id}" aria-label="Delete picture" type="button">✕</button></div>`).join("")}</div></div>`}).join(""):'<p class="empty">No pictures uploaded yet.</p>'}
+$("imgUp").onclick=async()=>{const id=$("imgEv").value,files=[...$("imgFile").files];if(!id)return toast("Pick an event first");if(!files.length)return toast("Choose one or more pictures");
+ $("imgUp").disabled=true;let ok=0;
+ for(const f of files){try{toast("Uploading "+(ok+1)+" of "+files.length+"…");const data=await dataUrlOf(f,1600,.82),thumb=await dataUrlOf(f,220,.7),iid=Date.now().toString(36)+uid();await api("/put",{c:"imgd",o:{id:iid,data}});put("imgm",{id:iid,eventId:id,name:f.name,thumb,by:ME,size:Math.round(data.length*.75)});ok++}catch(x){toast("⚠️ Couldn’t upload "+f.name+" – check your connection")}}
+ $("imgFile").value="";$("imgUp").disabled=false;if(ok){toast("🖼️ "+ok+" picture"+(ok>1?"s":"")+" uploaded");celebrate()}};
+document.addEventListener("click",async e=>{
+ const iv=e.target.closest("[data-imgv]");if(iv){const id=iv.dataset.imgv,m=get("imgm",id),X='<button class="btn ghost sm" data-a="close" style="float:right;margin:0">✕</button>';CM={k:"img",id};modal(`${X}<h2>${esc(m?m.name:"Picture")}</h2><p class="sub">Loading…</p>`);
+  try{const r=await api("/get?c=imgd&id="+id);if(CM&&CM.k==="img"&&CM.id===id)modal(`${X}<h2>${esc(m?m.name:"Picture")}</h2><img src="${r.data}" alt="" style="max-width:100%;border-radius:12px;margin-top:8px"><p class="sub">Press and hold the picture to save it.</p>`)}catch(x){toast("⚠️ Couldn’t load the picture – check your connection")}return}
+ const di=e.target.closest("[data-imgd]");if(di){const m=get("imgm",di.dataset.imgd);if(m&&await ask("Delete this picture? This can’t be undone.","Delete")){del("imgm",m.id);apiQ("/del",{c:"imgd",id:m.id});toast("🗑 Picture deleted")}return}
+ const da=e.target.closest("[data-imgall]");if(da){const list=C.imgm.filter(m=>m.eventId===da.dataset.imgall);if(list.length&&await ask("Delete all "+list.length+" picture"+(list.length>1?"s":"")+" for this event?","Delete all")){list.forEach(m=>{del("imgm",m.id);apiQ("/del",{c:"imgd",id:m.id})});toast("🗑 Pictures deleted")}return}
+ const er=e.target.closest("[data-envreset]");if(er){const x=ev();if(x&&!x.archived){x.envActual=null;save();render()}}});
+document.addEventListener("change",e=>{if(e.target.id==="envAdj"){const x=ev();if(x&&!x.archived){const v=e.target.value.trim();x.envActual=v===""?null:r2(+v);save();render()}}});
+
 // ===== Bookie, the floating guide =====
 let BKT=null,lastMsg="",bkTimer,bkT=0;const CEL={};
-function bkPlace(){const b=$("bookie"),vh=window.innerHeight||700;let y=vh/2;const t=BKT&&document.querySelector(BKT);if(t){const r=t.getBoundingClientRect();y=Math.min(vh-110,Math.max(150,r.top+Math.min(r.height/2,150)))}b.style.top=y+"px"}
+function bkPlace(){const b=$("bookie"),vh=window.innerHeight||700;let y=vh/2;const t=BKT&&document.querySelector(BKT);if(t){const r=t.getBoundingClientRect();y=Math.min(vh-90,Math.max(120,r.top+Math.min(r.height/2,150)))}b.style.top=y+"px"}
 const bkSched=()=>{if(bkT)return;bkT=1;(window.requestAnimationFrame||setTimeout)(()=>{bkT=0;bkPlace()})};
-function bkOpen(on){const b=$("bkBub");b.classList.toggle("hide",!on);clearTimeout(bkTimer);if(on&&(window.innerWidth||1000)<700)bkTimer=setTimeout(()=>b.classList.add("hide"),9000)}
-$("bkBtn").onclick=()=>bkOpen($("bkBub").classList.contains("hide"));
-function renderCoach(){const nm=esc(ME||"friend"),e=ev(),A=!!(e&&e.archived),tab=ACT();let st=1,done=[],extra="",dots="",msg="";BKT=null;
+function bkOpen(on){$("bkBub").classList.toggle("hide",!on);$("bkHint").textContent=on?"Click to close":"Click for help"}
+$("bkBtn").onclick=$("bkHint").onclick=()=>bkOpen($("bkBub").classList.contains("hide"));
+function renderCoach(){const nm=esc(ME||"friend"),e=ev(),A=!!(e&&e.archived),tab=ACT();let st=1,done=[],extra="",dots="",msg="";BKT=null;paintPick();
  if(e&&!A){const P=e.people,nIn=inRows(e).length,pend=P.filter(p=>!p.status).length,l=chkList(e),r=e.rep||{},unp=P.some(p=>p.status==="no"&&!p.nsPaid);
-  done=[true,P.length>0,!!l,!!e.posted,nIn>0,P.length>0&&pend===0&&(!unp||!!(l&&l.nsSent)||!!e.nsSent),!!(e.moneyOk||e.reimb.length),!!(r.sheet&&r.env),!!e.sheetSent];
+  done=[true,P.length>0,!!l,!!e.posted,nIn>0,P.length>0&&pend===0&&(!unp||!!(l&&l.nsSent)||!!e.nsSent),!!e.moneyOk,!!e.repDone,!!e.sheetSent];
   st=done.indexOf(false)+1;if(st===0)st=10;
   const key=done.join(),prev=CEL[e.id];if(prev!==undefined&&prev!==key){const pa=prev.split(",");if(done.some((d,i)=>d&&pa[i]!=="true"))celebrate(done.every(Boolean)&&pa.some(x=>x!=="true"))}CEL[e.id]=key;
   dots=`<div class="dots">${done.map((d,i)=>`<i class="${d?"on":i+1===st?"cur":""}"></i>`).join("")}</div>`}
@@ -782,8 +892,8 @@ function renderCoach(){const nm=esc(ME||"friend"),e=ev(),A=!!(e&&e.archived),tab
   4:`You’re doing amazing, ${nm}! ✨ Build the WhatsApp post and share the list with everyone.`,
   5:`It’s activity time, ${nm}! 🌟 Tap <b>Sign in</b> as people arrive, and choose Member or Non-member.`,
   6:`Lovely work, ${nm}! 👏 Mark anyone who didn’t come as <b>No show</b> (and pick Member or Non-member so we know what they owe). Then tap <b>Build no-show list</b> – it goes straight to the checker!`,
-  7:`So close, ${nm}! 💰 Add any reimbursements and look over the split.`,
-  8:`Nearly there, ${nm}! 📝 Fill in your report, save the sign-in PDF and upload it to the form, then tick the uploaded and envelope boxes.`,
+  7:`So close, ${nm}! 💰 Add any reimbursements, look over the split, then press <b>I’ve checked the money</b>.`,
+  8:`Nearly there, ${nm}! 📝 Fill in your report, save the sign-in PDF and upload it, tick the boxes, then press <b>Report finished</b>.`,
   9:`Final step, ${nm}! 📤 Send everything to the Google Sheet – it adds this activity as new rows.`,
   10:`You did it, ${nm}! 🎉🎉 Thank you for all your hard work – jazakillahu khayran! 💖 Tap <b>Save &amp; close log</b> in the last card to send it to the archive.`};
  if(tab==="t_sign"){msg=A?`This event is closed 📦 – you can look around, ${nm}, but nothing can be changed.`:T[st];
@@ -796,8 +906,8 @@ function renderCoach(){const nm=esc(ME||"friend"),e=ev(),A=!!(e&&e.archived),tab
   t_cal:`Planning something lovely, ${nm}? 📅 Tap a <b>+</b> to add an activity.`,
   t_vol:`Thank you for giving your time, ${nm}! ⏱️ Log your hours, or see your total below.`,
   t_exp:`Month-end already, ${nm}? 📊 Pick the month and I’ll gather everything.`}[tab]||""}
- $("bkBub").innerHTML=`<div>${msg}</div>${extra}${dots}`;if(msg!==lastMsg){lastMsg=msg;bkOpen(true)}bkPlace();
- $("shCard").style.display=e?"block":"none";$("shSend").style.display=A?"none":"";$("shStat").textContent=e&&e.sheetSent?"✅ Sent "+new Date(e.sheetSent).toLocaleString("en-GB")+". Sending again replaces this event’s rows.":"Not sent yet.";
+ $("bkBub").innerHTML=`<div>${msg}</div>${extra}${dots}`;bkPlace();
+ paintCards(e,A,done);$("chkStar").style.display=(e&&e.chkTs)?"inline-block":"none";$("shCard").style.display=e?"block":"none";$("shSend").style.display=A?"none":"";$("shStat").textContent=e&&e.sheetSent?"✅ Sent "+new Date(e.sheetSent).toLocaleString("en-GB")+". Sending again replaces this event’s rows.":"Not sent yet.";
  const cs=$("chkStat"),l2=e?chkList(e):null;let t2="";
  if(e&&!l2)t2="Not sent yet.";else if(e){const nn=e.people.filter(p=>!l2.names.some(n=>n.n.toLowerCase()===p.name.toLowerCase())).length;
   t2=(l2.st==="check"?"⏳ Waiting for the checker… you can carry on meanwhile.":"✅ Checked"+(l2.chkBy?" by "+l2.chkBy:"")+(e.chkRemoved&&e.chkRemoved.length?" – removed from your list: "+e.chkRemoved.join(", "):" – nobody needed removing."))+(nn?` ⚠️ ${nn} new name${nn>1?"s":""} not sent yet – tap “Send updated list”.`:"")}
@@ -805,13 +915,14 @@ function renderCoach(){const nm=esc(ME||"friend"),e=ev(),A=!!(e&&e.archived),tab
 $("gForm").onsubmit=e=>{e.preventDefault();const v=$("gName").value.trim();if(!v)return;$("gate").style.display="none";setMe(v);toast("Lovely to meet you, "+v+"! 🌸");celebrate()};
 document.querySelectorAll("#t_sign .card h2").forEach(h=>{const m=h.textContent.match(/^(\d)\./);if(m)h.closest(".card").dataset.step=m[1]});
 S.cur=null;
-S.events.forEach(e=>{SNAP[e.id]=sj(e);if(!e.synced)e.dirty=true});
+S.events.forEach(e=>{SNAP[e.id]=sj(e);initP(e);if(!e.synced)e.dirty=true});
 {const r0=render;render=function(){r0();renderCoach()}}
 try{$("stcNum").value=localStorage.getItem("clStc")||""}catch(x){}$("nmDate").value=todayISO();
 render();renderCV();paintMe();
 document.addEventListener("scroll",bkSched,{passive:true});if(window.addEventListener)window.addEventListener("resize",bkSched);
 if(!ME)$("gate").style.display="flex";
-setSync(true,"Connecting…");start();
+setSync(navigator.onLine!==false);start();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
 </script>
 </body>
 </html>
